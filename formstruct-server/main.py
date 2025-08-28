@@ -1,12 +1,8 @@
 from contextlib import asynccontextmanager
-from typing import Annotated
-from fastapi import Depends, FastAPI
-from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from . import db
-from .models.user import UserLogin, FSUserModel
-from .models.form import FSFormViewModel
-from .routers import form_router, user_router
+from .routers import form_router, user_router, template_router
 from .env import get_env
 
 
@@ -19,6 +15,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.include_router(user_router.router)
 app.include_router(form_router.router)
+app.include_router(template_router.router)
 
 origins = [
     'http://localhost:4200'
