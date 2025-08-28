@@ -1,0 +1,39 @@
+<form [formGroup]="form()">
+    <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+            <div class="hstack gap-3">
+                @if(!editTitle) {
+                <h4>
+                    {{ model().title }}
+                </h4>
+                <button class="btn btn-outline-secondary" type="button" (click)="toggleTitleEdit()">
+                    <i class="bi bi-pencil-fill"></i>
+                </button>
+                }
+                @else {
+                <input type="text" class="form-control" formControlName="title" />
+                <button class="btn btn-outline-secondary" type="button" (click)="saveTitle()">
+                    <i class="bi bi-floppy-fill"></i>
+                </button>
+                }
+            </div>
+        </li>
+        <div formArrayName="fields">
+            @for (field of formFields(); track field) {
+                <li class="list-group-item">
+                    <app-designer-field [fieldForm]="field" [saveAttempted]="saveAttempted"></app-designer-field>
+                </li>
+                }
+        </div>        
+        <li class="list-group-item">
+            <div class="hstack gap-3">
+                <a (click)="onAddField($event)" href="#" class="card-link">
+                    Add Field
+                </a>
+                <a (click)="save($event)" href="#" class="card-link">
+                    Save
+                </a>
+            </div>
+        </li>
+    </ul>
+</form>

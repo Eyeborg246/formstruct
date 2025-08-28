@@ -1,0 +1,6 @@
+.venv
+__pycache__
+test_data
+data
+requirements.old.txt
+.env

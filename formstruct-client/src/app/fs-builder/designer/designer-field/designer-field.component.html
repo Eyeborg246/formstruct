@@ -1,0 +1,54 @@
+<form novalidate [formGroup]="fieldForm()">
+    <div class="row">
+        <div class="col">
+            <label for="field_name" class="form-label">
+                Name
+            </label>
+            <input type="text" name="field_name" class="form-control" formControlName="fieldName" />
+            @if(saveAttempted() && !fieldName?.valid || false) {
+            <span class="text-danger">
+                {{ getError('fieldName', 'Name') }}
+            </span>
+            }
+        </div>
+        <div class="col">
+            <label for="field_type" class="form-label">
+                Type
+            </label>
+            <select name="field_type" formControlName="fieldType" class="form-select">
+                <option [value]="type.none">
+                    None
+                </option>
+                <option [value]="type.check">
+                    Checkbox
+                </option>
+                <option [value]="type.date">
+                    Date
+                </option>
+                <option [value]="type.datetime">
+                    DateTime
+                </option>
+                <option [value]="type.number">
+                    Number
+                </option>
+                <option [value]="type.radio">
+                    Radio
+                </option>
+                <option [value]="type.select">
+                    Select
+                </option>
+                <option [value]="type.text">
+                    Text
+                </option>
+                <option [value]="type.time">
+                    Time
+                </option>
+            </select>
+            @if(saveAttempted() && !fieldType?.valid || false) {
+            <span class="text-danger">
+                {{ getError('fieldType', 'Type') }}
+            </span>
+            }
+        </div>
+    </div>
+</form>

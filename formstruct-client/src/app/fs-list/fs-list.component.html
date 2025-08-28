@@ -1,0 +1,32 @@
+<div class="row mt-2">
+    <div class="col">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">
+                        Title
+                    </th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody *ngIf="models && models.length; else default">
+                <tr *ngFor="let i of models">
+                    <td>
+                        {{ i.title }}
+                    </td>
+                    <td>
+                        <a [routerLink]="['/designer', i.id]">Edit</a>
+                    </td>
+                </tr>
+            </tbody>
+            <ng-template #default>
+                No forms have been loaded
+            </ng-template>
+        </table>
+    </div>
+</div>
+<div class="row">
+    <div class="col">
+        <a routerLink="/new-form" class="btn btn-dark">Add New Form</a>
+    </div>
+</div>

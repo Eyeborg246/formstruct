@@ -1,0 +1,23 @@
+<form (submit)="onSubmit()" [formGroup]="form">
+    <div class="row">
+        <div class="col-3">
+            <label for="title" class="form-label">
+                Title
+            </label>
+            <input id="title" name="title" class="form-control" formControlName="title" />
+            @if (trySubmit && title?.hasError('required')) {
+            <span class="text-danger">Title is required</span>
+            }
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-3">
+            <button class="btn btn-dark" type="submit">Save</button>
+            @if (error) {
+            <div class="error">
+                {{ error }}
+            </div>
+            }
+        </div>
+    </div>
+</form>

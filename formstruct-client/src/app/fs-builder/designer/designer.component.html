@@ -1,0 +1,74 @@
+<div class="row">
+    <div class="col">
+        <section>
+            <h2>
+                {{ model.title }}
+            </h2>
+        </section>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-3 mt-2 mt-md-0">
+        <div class="card">
+            <div class="card-header">
+                <h3>Pages</h3>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item" *ngFor="let page of model.pages">
+                    <div class="input-group list-group-item-action">
+                        <span class="input-group-text w-75">{{ page.title || 'Unnamed Page' }}</span>
+                        <button class="btn btn-outline-secondary" type="button" (click)="setActivePage(page)">
+                            <i class="bi bi-file-earmark-fill"></i>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+            <div class="card-body">
+                <a (click)="onAddPage($event)" href="#" class="card-link">
+                    Add Page
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mt-2 mt-md-0">
+        <div class="card">
+            <div class="card-header">
+                <h3>
+                    Layout
+                </h3>
+            </div>
+            <div class="card-body">
+                @if(activePage) {
+                <app-designer-page [model]="activePage" (onSave)="saveActivePage($event)"></app-designer-page>
+                }
+                @else {
+                <p>No Page Selected</p>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mt-2 mt-md-0">
+        <div class="card">
+            <div class="card-header">
+                <h3>
+                    Fields
+                </h3>
+            </div>
+            <div class="card-body">
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-3">
+        <button type="button" class="btn btn-dark" (click)="saveAll()">
+            Save All
+        </button>
+        @if (status) {
+            <div [ngClass]="statusClass">
+                {{ status }}
+            </div>
+        }
+    </div>
+</div>

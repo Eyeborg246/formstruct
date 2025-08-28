@@ -1,0 +1,31 @@
+<div [attr.data-bs-theme]="scheme">
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        {{ title }}
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMainContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="navMainContent" class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/fs-list" routerLinkActive="active">
+              My Forms
+            </a>
+          </li>
+        </ul>
+        <div class="d-flex">
+          <ul class="navbar-nav me-auto mb-2 mg-lg-0">
+            <li class="nav-itm">
+              <button class="nav-link" type="button" (click)="logout()">Logout</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <router-outlet />
+  </div>
+</div>
