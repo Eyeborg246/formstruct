@@ -18,7 +18,7 @@ app.include_router(form_router.router)
 app.include_router(template_router.router)
 
 origins = [
-    'http://localhost:4200'
+    get_env('CORS_ALLOW_ORIGIN')
 ]
 
 app.add_middleware(CORSMiddleware,

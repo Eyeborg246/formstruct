@@ -2,7 +2,8 @@ import os
 
 _env = {
     'SQL_URL': os.environ.get('SQL_URL'),    
-    'DATA_PATH': os.environ.get('DATA_PATH')
+    'DATA_PATH': os.environ.get('DATA_PATH'),
+    'CORS_ALLOW_ORIGIN': os.environ.get('CORS_ALLOW_ORIGIN')
 }
 
 if os.path.exists('.env'):
