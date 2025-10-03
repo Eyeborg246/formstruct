@@ -2,7 +2,7 @@
 from fastapi import HTTPException
 from sqlmodel import Session, select
 
-from .models.form import FSFormModel
+from .models.form import FSFormModel, FSFormViewModel
 from .models.template import TemplateLink
 from . import db
 from . import env
@@ -24,4 +24,13 @@ def create_new_template_link(form_id: int, user_id: int):
         session.add(link)
         session.commit()
         session.refresh(link)        
-        return link      
+        return link
+    
+def get_form_from_template_link(token: str):
+    engine = db.open_engine(env.get_env('SQL_URL'))
+    with Session(engine) as session:
+        stmt = select(TemplateLink).where(TemplateLink.link == token)
+        link = session.exec(stmt).first()
+        if link is None or link.expires.astimezone(timezone.utc) < datetime.now(timezone.utc):
+            raise HTTPException(status_code=404, detail="Form not found")            
+        return FSFormViewModel.model_validate(link.form)
